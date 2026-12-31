@@ -34,11 +34,30 @@
                         cardElevated: '0 10px 30px -5px rgba(10, 79, 44, 0.14)',
                     }
                 }
-            }
+                    }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
         }
-        <style> /* Subtle Full-Page 3D Animated Football Watermark */
-        .watermark-layer {
-            position: fixed;
+        /* Hero Gradient with Festive Dot Pattern */
+        .hero-bg {
+            background: linear-gradient(135deg, rgba(6, 54, 30, 0.94) 0%, rgba(10, 79, 44, 0.88) 50%, rgba(15, 107, 58, 0.92) 100%);
+            position: relative;
+        }
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(rgba(234, 179, 8, 0.16) 1px, transparent 1px);
+            background-size: 26px 26px;
+            pointer-events: none;
+        }
+        /* Subtle Full-Page 3D Animated Football Watermark */
+
             inset: 0;
             z-index: 0;
             pointer-events: none;
