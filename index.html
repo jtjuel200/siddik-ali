@@ -36,28 +36,7 @@
                 }
             }
         }
-    </script>
-
-    <style>
-        body {
-            font-family: 'Hind Siliguri', sans-serif;
-            background-color: #f8fafc;
-            color: #1e293b;
-        }
-        /* Hero Gradient with Festive Dot Pattern */
-        .hero-bg {
-            background: linear-gradient(135deg, rgba(6, 54, 30, 0.94) 0%, rgba(10, 79, 44, 0.88) 50%, rgba(15, 107, 58, 0.92) 100%);
-            position: relative;
-        }
-        .hero-bg::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background-image: radial-gradient(rgba(234, 179, 8, 0.16) 1px, transparent 1px);
-            background-size: 26px 26px;
-            pointer-events: none;
-        }
-        /* Subtle Full-Page Football Watermark */
+        /* Subtle Full-Page 3D Animated Football Watermark */
         .watermark-layer {
             position: fixed;
             inset: 0;
@@ -67,14 +46,35 @@
             align-items: center;
             justify-content: center;
             overflow: hidden;
+            perspective: 1200px;
         }
         .watermark-layer img {
-            width: 72vw;
-            max-width: 660px;
+            width: 82vw;
+            max-width: 720px;
             height: auto;
-            opacity: 0.045;
-            transform: rotate(-12deg);
+            opacity: 0.22;
             user-select: none;
+            transform-style: preserve-3d;
+            filter: drop-shadow(0 25px 35px rgba(0, 0, 0, 0.35)) drop-shadow(0 0 40px rgba(234, 179, 8, 0.18));
+            animation: football3DFloat 12s ease-in-out infinite;
+            will-change: transform;
+        }
+        @keyframes football3DFloat {
+            0% {
+                transform: translateY(0px) rotateY(0deg) rotateZ(-8deg) scale(1);
+            }
+            25% {
+                transform: translateY(-18px) rotateY(16deg) rotateZ(4deg) scale(1.04);
+            }
+            50% {
+                transform: translateY(0px) rotateY(0deg) rotateZ(12deg) scale(1.01);
+            }
+            75% {
+                transform: translateY(16px) rotateY(-16deg) rotateZ(-2deg) scale(1.04);
+            }
+            100% {
+                transform: translateY(0px) rotateY(0deg) rotateZ(-8deg) scale(1);
+            }
         }
         .gold-text-gradient {
             background: linear-gradient(to right, #fef08a, #eab308, #facc15);
